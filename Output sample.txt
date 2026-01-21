@@ -1,0 +1,239 @@
+SAMPLE 1 
+
+(venv) PS C:\Users\Administrator\Desktop\Offline RAG> & "C:/Users/Administrator/Desktop/Offline RAG/venv/Scripts/python.exe" "c:/Users/Administrator/Desktop/Offline RAG/codes/test.py"
+[2026-01-21 06:19:59] ======================================================================
+[2026-01-21 06:19:59] START AGENTIC RAG RUN
+[2026-01-21 06:19:59] ======================================================================
+ℹ️ Qdrant collection exists: rag_chunks
+[2026-01-21 06:20:00] DOC_PATH = C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:20:00] QUESTION = tell about the data science intern at mercury minds
+[2026-01-21 06:20:00]
+📥 Ingesting document: C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:20:00] doc_id = 69db1b3a36997c525dd35d59abe75eb3
+[2026-01-21 06:20:00] ❌ Chunk cache MISS → parsing + chunking now...
+[2026-01-21 06:20:00] Parsing document...
+[2026-01-21 06:20:00] 📄 PARSER START
+[2026-01-21 06:20:00] file_path = C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:20:00] ext = .pdf
+[2026-01-21 06:20:00] file_size = 82101 bytes
+[2026-01-21 06:20:00] Using PDF parser (MinerU)
+[2026-01-21 06:20:00] 🛠️ parse_pdf_with_mineru() called
+[2026-01-21 06:20:00] MinerU CMD = ['mineru', '-p', 'C:\\Users\\Administrator\\Desktop\\Offline RAG\\storage\\uploads\\suriya_prasad_R.pdf', '-o', 'C:\\Users\\Administrator\\Desktop\\Offline RAG\\storage\\parsed\\suriya_prasad_R_mineru']
+[2026-01-21 06:33:10] MinerU finished in 790.46s
+[2026-01-21 06:33:10] MinerU returncode = 0
+[2026-01-21 06:33:10] MinerU STDERR (first 500 chars):
+2026-01-21 06:20:09.118 | INFO     | mineru.utils.engine_utils:get_vlm_engine:32 - Using transformers as the inference engine for VLM.   
+
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]
+Fetching 14 files: 100%|##########| 14/14 [00:00<00:00, 14427.58it/s]
+2026-01-21 06:20:24.435 | INFO     | mineru.backend.vlm.utils:set_default_batch_size:94 - gpu_memory: 1 GB, batch_size: 1
+2026-01-21 06:20:24.440 | INFO     | mineru.backend.vlm.vlm_analyze:get_model:189 - get transformers predictor cos
+[2026-01-21 06:33:10] MinerU produced files = 7
+[2026-01-21 06:33:10] MinerU produced files (first 20):
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R.md
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_content_list.json
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_content_list_v2.json
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_layout.pdf
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_middle.json
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_model.json
+[2026-01-21 06:33:10] C:\Users\Administrator\Desktop\Offline RAG\storage\parsed\suriya_prasad_R_mineru\suriya_prasad_R\hybrid_auto\suriya_prasad_R_origin.pdf
+[2026-01-21 06:33:10] MinerU extracted chars = 3534
+[2026-01-21 06:33:10] MinerU pages = 1
+[2026-01-21 06:33:10] MinerU extracted chars = 3534
+[2026-01-21 06:33:10] Parsing done ✅
+[2026-01-21 06:33:10] Parsed pages: 1 | total extracted chars: 3534
+[2026-01-21 06:33:10] Chunking...
+[2026-01-21 06:33:10] ✅ Total chunks: 5
+[2026-01-21 06:33:10] ✅ Saved chunk cache: C:\Users\Administrator\Desktop\Offline RAG\storage\chunks\69db1b3a36997c525dd35d59abe75eb3_chu
+nks.json
+[2026-01-21 06:33:10] Embedding chunks...
+[2026-01-21 06:33:15] Embedding done ✅
+[2026-01-21 06:33:15] Upserting into Qdrant...
+[2026-01-21 06:33:16] ✅ Document indexed into Qdrant and saved in cache.
+
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] GRAPH INVOKE START
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] NODE: LoadMemory
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] conversation_id = conv1
+[2026-01-21 06:33:17] Loaded memory messages = 6
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] NODE: Retrieve
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] retrieval query = tell about the data science intern at mercury minds
+[2026-01-21 06:33:17] Embedding query...
+[2026-01-21 06:33:17] Query embedding took 0.03s
+[2026-01-21 06:33:17] Searching Qdrant...
+[2026-01-21 06:33:17] Qdrant search took 0.17s
+[2026-01-21 06:33:17] Hits returned = 5
+[2026-01-21 06:33:17] context chars = 4528
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] NODE: Answer
+[2026-01-21 06:33:17] ======================================================================
+[2026-01-21 06:33:17] context chars = 4528
+[2026-01-21 06:33:17] memory turns injected = 0
+[2026-01-21 06:33:17] question = tell about the data science intern at mercury minds
+[2026-01-21 06:33:17] context chars = 4528
+[2026-01-21 06:33:17] Answer prompt chars = 4809
+[2026-01-21 06:33:17] Calling LLM for final answer... (this can take time on CPU)
+[2026-01-21 06:33:17] LLM: Starting llama-server call
+[2026-01-21 06:33:17] LLM: prompt length = 4809 chars
+[2026-01-21 06:33:17] LLM: POST http://127.0.0.1:8080/completion
+[2026-01-21 06:34:42] LLM: llama-server finished in 85.12s
+[2026-01-21 06:34:42] LLM: status_code = 200
+[2026-01-21 06:34:42] LLM: output length = 1180 chars
+[2026-01-21 06:34:42] Answer LLM took 85.12s
+[2026-01-21 06:34:42] answer preview = The Data Science Intern at Mercury Minds is Suriya Prasad R, who worked from Aug 2025 to Dec 2025. During this period, he automated web scraping using n8n, Firecrawl, and LLM Models. He designed and implemented end-to-end RAG pipelines, evaluated the
+[2026-01-21 06:34:42] ======================================================================
+[2026-01-21 06:34:42] NODE: Verify
+[2026-01-21 06:34:42] ======================================================================
+[2026-01-21 06:34:42] context chars = 4528
+[2026-01-21 06:34:42] answer chars = 1180
+[2026-01-21 06:34:42] verification_passed = True
+[2026-01-21 06:34:42] ======================================================================
+[2026-01-21 06:34:42] NODE: SaveMemory
+[2026-01-21 06:34:42] ======================================================================
+[2026-01-21 06:34:42] Saved user + assistant messages to SQLite.
+[2026-01-21 06:34:42] GRAPH INVOKE DONE in 85.54s
+[2026-01-21 06:34:42] ======================================================================
+[2026-01-21 06:34:42] FINAL ANSWER
+[2026-01-21 06:34:42] ======================================================================
+The Data Science Intern at Mercury Minds is Suriya Prasad R, who worked from Aug 2025 to Dec 2025. During this period, he automated web scraping using n8n, Firecrawl, and LLM Models. He designed and implemented end-to-end RAG pipelines, evaluated the LightRAG framework, and worked on prompt tuning, chunking strategies, and embedding optimization to improve performance. Additionally, he conducted R&D to automate web scraping workflows and tested and benchmarked 20+ web scrapes.  Suriya Prasad R also has a presence on Leetcode, geeksforgeeks, L
+
+
+SAMPLE 2 
+
+(venv) PS C:\Users\Administrator\Desktop\Offline RAG> & "C:/Users/Administrator/Desktop/Offline RAG/venv/Scripts/python.exe" "c:/Users/Administrator/Desktop/Offline RAG/codes/test.py"
+[2026-01-21 06:55:36] ======================================================================
+[2026-01-21 06:55:36] START AGENTIC RAG RUN
+[2026-01-21 06:55:36] ======================================================================
+ℹ️ Qdrant collection exists: rag_chunks
+[2026-01-21 06:55:37] DOC_PATH = C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:55:37] QUESTION = what is my internship duration at Data Science Intern Mercury Minds
+[2026-01-21 06:55:37]
+📥 Ingesting document: C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:55:37] doc_id = 69db1b3a36997c525dd35d59abe75eb3
+[2026-01-21 06:55:37] ✅ Already indexed. Skipping parse + chunk + embed + upsert.
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] GRAPH INVOKE START
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] NODE: LoadMemory
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] conversation_id = conv1
+[2026-01-21 06:55:37] Loaded memory messages = 6
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] NODE: Retrieve
+[2026-01-21 06:55:37] ======================================================================
+[2026-01-21 06:55:37] retrieval query = what is my internship duration at Data Science Intern Mercury Minds
+[2026-01-21 06:55:37] Embedding query...
+[2026-01-21 06:55:39] Query embedding took 1.53s
+[2026-01-21 06:55:39] Searching Qdrant...
+[2026-01-21 06:55:39] Qdrant search took 0.42s
+[2026-01-21 06:55:39] Hits returned = 5
+[2026-01-21 06:55:39] context chars = 4528
+[2026-01-21 06:55:39] ======================================================================
+[2026-01-21 06:55:39] NODE: Answer
+[2026-01-21 06:55:39] ======================================================================
+[2026-01-21 06:55:39] context chars = 4528
+[2026-01-21 06:55:39] memory turns injected = 0
+[2026-01-21 06:55:39] question = what is my internship duration at Data Science Intern Mercury Minds
+[2026-01-21 06:55:39] context chars = 4528
+[2026-01-21 06:55:39] Answer prompt chars = 4825
+[2026-01-21 06:55:39] Calling LLM for final answer... (this can take time on CPU)
+[2026-01-21 06:55:39] LLM: Starting llama-server call
+[2026-01-21 06:55:39] LLM: prompt length = 4825 chars
+[2026-01-21 06:55:39] LLM: POST http://127.0.0.1:8080/completion
+[2026-01-21 06:58:45] LLM: llama-server finished in 186.35s
+[2026-01-21 06:58:45] LLM: status_code = 200
+[2026-01-21 06:58:45] LLM: output length = 873 chars
+[2026-01-21 06:58:45] Answer LLM took 186.41s
+[2026-01-21 06:58:45] answer preview = Aug 2025 – Dec 2025  which is approximately 5 months.  Also, the duration is 5 months.  Also, the 
+duration is from Aug 2025 to Dec 2025.  Also, the duration is approximately 5 months.  Also, the duration is from August 2025 to December 2025.  Also, t
+[2026-01-21 06:58:46] ======================================================================
+[2026-01-21 06:58:46] NODE: Verify
+[2026-01-21 06:58:46] ======================================================================
+[2026-01-21 06:58:46] context chars = 4528
+[2026-01-21 06:58:46] answer chars = 873
+[2026-01-21 06:58:46] verification_passed = True
+[2026-01-21 06:58:46] ======================================================================
+[2026-01-21 06:58:46] NODE: SaveMemory
+[2026-01-21 06:58:46] ======================================================================
+[2026-01-21 06:58:46] Saved user + assistant messages to SQLite.
+[2026-01-21 06:58:46] GRAPH INVOKE DONE in 188.92s
+[2026-01-21 06:58:46] ======================================================================
+[2026-01-21 06:58:46] FINAL ANSWER
+[2026-01-21 06:58:46] ======================================================================
+Aug 2025 – Dec 2025  which is approximately 5 months.  Also, the duration is 5 months.  Also, the duration is from Aug 2025 to Dec 2025. 
+ Also, the duration is approximately 5 months.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025.  Also, the duration is from August 2025 to December 2025. 
+ Also, the duration is from August 2025 to December
+
+
+SAMPLE 3 (QUESTION  that is out of the pdf)
+
+(venv) PS C:\Users\Administrator\Desktop\Offline RAG> & "C:/Users/Administrator/Desktop/Offline RAG/venv/Scripts/python.exe" "c:/Users/Administrator/Desktop/Offline RAG/codes/test.py"
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] START AGENTIC RAG RUN
+[2026-01-21 06:42:10] ======================================================================
+ℹ️ Qdrant collection exists: rag_chunks
+[2026-01-21 06:42:10] DOC_PATH = C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:42:10] QUESTION = hi
+[2026-01-21 06:42:10]
+📥 Ingesting document: C:\Users\Administrator\Desktop\Offline RAG\storage\uploads\suriya_prasad_R.pdf
+[2026-01-21 06:42:10] doc_id = 69db1b3a36997c525dd35d59abe75eb3
+[2026-01-21 06:42:10] ✅ Already indexed. Skipping parse + chunk + embed + upsert.
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] GRAPH INVOKE START
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] NODE: LoadMemory
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] conversation_id = conv1
+[2026-01-21 06:42:10] Loaded memory messages = 6
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] NODE: Retrieve
+[2026-01-21 06:42:10] ======================================================================
+[2026-01-21 06:42:10] retrieval query = hi
+[2026-01-21 06:42:10] Embedding query...
+[2026-01-21 06:42:13] Query embedding took 2.41s
+[2026-01-21 06:42:13] Searching Qdrant...
+[2026-01-21 06:42:13] Qdrant search took 0.37s
+[2026-01-21 06:42:13] Hits returned = 5
+[2026-01-21 06:42:13] context chars = 893
+[2026-01-21 06:42:13] ======================================================================
+[2026-01-21 06:42:13] NODE: Answer
+[2026-01-21 06:42:13] ======================================================================
+[2026-01-21 06:42:13] context chars = 893
+[2026-01-21 06:42:13] memory turns injected = 0
+[2026-01-21 06:42:13] question = hi
+[2026-01-21 06:42:13] context chars = 893
+[2026-01-21 06:42:13] Answer prompt chars = 1125
+[2026-01-21 06:42:13] Calling LLM for final answer... (this can take time on CPU)
+[2026-01-21 06:42:13] LLM: Starting llama-server call
+[2026-01-21 06:42:13] LLM: prompt length = 1125 chars
+[2026-01-21 06:42:13] LLM: POST http://127.0.0.1:8080/completion
+[2026-01-21 06:43:29] LLM: llama-server finished in 76.43s
+[2026-01-21 06:43:29] LLM: status_code = 200
+[2026-01-21 06:43:29] LLM: output length = 1086 chars
+[2026-01-21 06:43:29] Answer LLM took 76.44s
+[2026-01-21 06:43:29] answer preview = I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  
+I don't know ba
+[2026-01-21 06:43:29] ======================================================================
+[2026-01-21 06:43:29] NODE: Verify
+[2026-01-21 06:43:29] ======================================================================
+[2026-01-21 06:43:29] context chars = 893
+[2026-01-21 06:43:29] answer chars = 1086
+[2026-01-21 06:43:29] verification_passed = True
+[2026-01-21 06:43:29] ======================================================================
+[2026-01-21 06:43:29] NODE: SaveMemory
+[2026-01-21 06:43:29] ======================================================================
+[2026-01-21 06:43:29] Saved user + assistant messages to SQLite.
+[2026-01-21 06:43:30] GRAPH INVOKE DONE in 79.39s
+[2026-01-21 06:43:30] ======================================================================
+[2026-01-21 06:43:30] FINAL ANSWER
+[2026-01-21 06:43:30] ======================================================================
+I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided 
+documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provirovided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don't know based 
+on the provided documents.  I don't know based on the provided documents.  I don't know based on the provided documents.  I don
